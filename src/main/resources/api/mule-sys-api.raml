@@ -1,0 +1,95 @@
+#%RAML 1.0
+title: mule-sys-api
+
+version: 1.0
+baseUri: http://localhost:8081/api/{version}
+
+/users:
+  displayName: Users
+  description: Operations related to user management.
+  get:
+    description: Retrieve a list of all users.
+    responses:
+      200:
+        body:
+          application/json:
+            example: |
+              [
+                {
+                  "id": 1,
+                  "name": "John Doe",
+                  "email": "john.doe@example.com"
+                },
+                {
+                  "id": 2,
+                  "name": "Jane Smith",
+                  "email": "jane.smith@example.com"
+                }
+              ]
+  post:
+    description: Create a new user.
+    body:
+      application/json:
+        example: |
+          {
+            "name": "Peter Jones",
+            "email": "peter.jones@example.com"
+          }
+    responses:
+      201:
+        body:
+          application/json:
+            example: |
+              {
+                "message": "User created successfully",
+                "id": 3
+              }
+
+/users/{userId}:
+  displayName: User by ID
+  uriParameters:
+    userId:
+      type: integer
+      description: The unique identifier of the user.
+  get:
+    description: Retrieve a specific user by ID.
+    responses:
+      200:
+        body:
+          application/json:
+            example: |
+              {
+                "id": 1,
+                "name": "John Doe",
+                "email": "john.doe@example.com"
+              }
+      404:
+        description: User not found.
+        body:
+          application/json:
+            example: |
+              {
+                "message": "User with ID 1 not found."
+              }
+  put:
+    description: Update an existing user by ID.
+    body:
+      application/json:
+        example: |
+          {
+            "name": "Johnathan Doe",
+            "email": "johnathan.doe@example.com"
+          }
+    responses:
+      200:
+        body:
+          application/json:
+            example: |
+              {
+                "message": "User updated successfully"
+              }
+  delete:
+    description: Delete a user by ID.
+    responses:
+      204:
+        description: User deleted successfully (No Content).
